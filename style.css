@@ -73,34 +73,33 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #d48731; outline-off
 .close-panel {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 9px;
-  width: 100%;
-  min-height: 44px;
-  margin: 0;
-  padding: 8px 16px;
-  border: 0;
-  border-top: 1px solid #b9cbd7;
-  border-radius: 0;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  min-height: 36px;
+  margin: 8px 12px 12px auto;
+  padding: 6px 16px;
+  border: 1px solid #b9cbd7;
+  border-radius: 999px;
   background: #e2edf3;
   color: #30536b;
   font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
 }
 .close-panel::after {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   flex-shrink: 0;
   border-top: 2px solid currentColor;
   border-right: 2px solid currentColor;
   transform: translateY(2px) rotate(-45deg);
 }
-.close-panel:focus-visible { outline: 3px solid #b47720; outline-offset: -3px; }
+.close-panel:focus-visible { outline: 3px solid #b47720; outline-offset: 2px; }
 
 .accordion-panel { display: flow-root; overflow: hidden; }
 
