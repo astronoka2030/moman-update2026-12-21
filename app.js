@@ -14,9 +14,55 @@ function paragraphs(parent, lines) {
 
 function accordion(parent, title, className) {
   const details = element('details', '', className);
-  details.append(element('summary', title));
+  const heading = element('summary', title);
+  details.append(heading);
   const content = element('div', '', 'content');
-  details.append(content);
+  const panel = element('div', '', 'accordion-panel');
+  panel.append(content);
+  details.append(panel);
+  const label = className === 'topic' ? title + 'を閉じる' : 'この項目を閉じる';
+  const close = element('button', label, 'close-panel');
+  close.type = 'button';
+  close.setAttribute('aria-label', title + 'を閉じる');
+  panel.append(close);
+  let animation;
+  let expanded = false;
+
+  function toggle(next, returnToHeading = false) {
+    const startHeight = details.open ? panel.getBoundingClientRect().height : 0;
+    if (animation) animation.cancel();
+    animation = null;
+    expanded = next;
+    details.open = true;
+    heading.setAttribute('aria-expanded', String(next));
+    if (returnToHeading) heading.focus({ preventScroll: true });
+
+    function finish() {
+      details.open = next;
+      animation = null;
+      if (returnToHeading) heading.scrollIntoView({ block: 'nearest' });
+    }
+
+    if (!panel.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finish();
+      return;
+    }
+    const endHeight = next ? panel.scrollHeight : 0;
+    animation = panel.animate(
+      [{ height: startHeight + 'px' }, { height: endHeight + 'px' }],
+      { duration: 500, easing: 'ease-in-out' }
+    );
+    const current = animation;
+    current.onfinish = () => {
+      if (animation === current) finish();
+    };
+  }
+
+  heading.addEventListener('click', event => {
+    event.preventDefault();
+    toggle(!expanded);
+  });
+  close.addEventListener('click', () => toggle(false, true));
   parent.append(details);
   return content;
 }
