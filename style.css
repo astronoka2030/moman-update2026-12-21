@@ -54,55 +54,23 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #d48731; outline-off
   summary:hover, nav a:hover { background: #eaf2f7; }
 }
 
-/* 大項目の見出し帯と、その配下の本文をひとまとまりにする */
-.card > .event > summary {
-  background: #e7eff5;
-  color: #29485f;
-}
-.card > .event + .event {
-  border-top: 2px solid #a7bccb;
-}
-.card > .event[open] {
-  border-inline-start: 4px solid #4d7793;
-}
+/* 見出しと本文を、項目単位で交互に塗り分ける */
+:root { --row-gray: #f2f2f0; }
+.brand-logo { display: block; width: 130px; max-width: 48%; height: auto; }
+.card > .event > summary { background: white; color: #29485f; }
+.card > .event:nth-of-type(even) > summary,
+.topic:nth-of-type(even) > summary { background: var(--row-gray); }
+.card > .event + .event { border-top: 1px solid #ced5d8; }
+.card > .event[open] { border-inline-start: 4px solid #4d7793; }
 .card > .event[open] > summary {
   padding-inline-start: 14px;
-  background: #d9e7f0;
-  border-bottom: 1px solid #bacdd9;
+  border-bottom: 1px solid #c4cfd6;
 }
-.card > .event[open] + .event {
-  border-top: 3px solid #7898ad;
-}
-.brand-logo { display: block; width: 130px; max-width: 48%; height: auto; }
-
-/* イベントの絵見出し */
-#additions > .event > summary {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 8px;
-  gap: 10px;
-  background: linear-gradient(100deg, var(--wash, #eef2f5), #fff 95%);
-}
-#additions > .event > summary::before {
-  content: "";
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: #fffaf2 var(--art, none) center / 26px no-repeat;
-  box-shadow: inset 0 0 0 1px #bda57770;
-}
-#additions > .event:last-child > summary { grid-template-columns: minmax(0, 1fr) 8px; }
-#additions > .event:last-child > summary::before { display: none; }
-#additions > .event[open] { border-inline-start-color: var(--accent, #4d7793); }
-#additions > .event[open] > summary { border-bottom-color: var(--accent, #bacdd9); }
-
-#additions > .event:nth-of-type(1) { --wash: #fff2d9; --accent: #a85e29; --art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23db6040%22%20d%3D%22M6%2013h20v5H6zM8%2019h16v9H8z%22%2F%3E%3Cpath%20stroke%3D%22%23ffd16a%22%20stroke-width%3D%223%22%20d%3D%22M16%2013v15%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23ab542e%22%20stroke-width%3D%222.4%22%20d%3D%22M16%2012Q4%2012%209%206q4-3%207%206q4-10%208-6q3%205-8%206%22%2F%3E%3C%2Fsvg%3E"); }
-#additions > .event:nth-of-type(2) { --wash: #e8f4f1; --accent: #397167; --art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20stroke%3D%22%23955d33%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20d%3D%22M7%2027L23%206%22%2F%3E%3Cpath%20fill%3D%22%2361958a%22%20stroke%3D%22%23325e58%22%20d%3D%22M14%208l5-3q3%206%2010%208l-5%207q-7-4-10-12Z%22%2F%3E%3C%2Fsvg%3E"); }
-#additions > .event:nth-of-type(3) { --wash: #f6edfb; --accent: #77578f; --art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23b78230%22%20stroke-width%3D%222.3%22%20d%3D%22M10%208H5q0%209%208%209m9-9h5q0%209-8%209%22%2F%3E%3Cpath%20fill%3D%22%23d89f40%22%20d%3D%22M9%205h14v6q0%208-6%209v4h5v3H10v-3h5v-4q-6-1-6-9Z%22%2F%3E%3C%2Fsvg%3E"); }
-#additions > .event:nth-of-type(4) { --wash: #fff0ec; --accent: #9c5d62; --art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23d89b74%22%20d%3D%22M5%2017h22v10H5z%22%2F%3E%3Cpath%20fill%3D%22%23fff4df%22%20stroke%3D%22%23d28c92%22%20d%3D%22M5%2015q6-5%2011-4t11%204v4q-4%204-7%200q-4%204-8%200q-4%204-7%200Z%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2210%22%20r%3D%224%22%20fill%3D%22%23c74c53%22%2F%3E%3C%2Fsvg%3E"); }
-#additions > .event:nth-of-type(5) { --wash: #eaf4ee; --accent: #467852; --art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%2371a18a%22%20d%3D%22M2%2026L13%206l11%2020Z%22%2F%3E%3Cpath%20fill%3D%22%23437566%22%20d%3D%22M15%2026l8-15%208%2015Z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22m9%2013%204-7%204%207-4-2Z%22%2F%3E%3C%2Fsvg%3E"); }
-#additions > .event:nth-of-type(6) { --wash: #f5eedf; --accent: #856c38; --art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%238b8654%22%20d%3D%22M9%205h14l-3%205q0%203%204%207q4%209-8%2011Q4%2026%208%2017q4-5%204-7Z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23eace83%22%20stroke-width%3D%222%22%20d%3D%22M10%2017h12m-12%204h12%22%2F%3E%3C%2Fsvg%3E"); }
-#additions > .event:nth-of-type(7) { --wash: #eaf2fa; --accent: #476e8b; --art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23668ca3%22%20d%3D%22M3%2011l13-7%2013%207v2H3zm2%2014h22v3H5zM7%2014h4v10H7zm7%200h4v10h-4zm7%200h4v10h-4z%22%2F%3E%3C%2Fsvg%3E"); }
-#additions > .event:nth-of-type(8) { --wash: #f4eeea; --accent: #866752; --art: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%2398765f%22%20d%3D%22M5%206h4v4h3V6h3v4h3V6h3v4h3V6h3v9l-3%202v10H8V17l-3-2Z%22%2F%3E%3Cpath%20fill%3D%22%23fff1d8%22%20d%3D%22M13%2027v-6q3-5%206%200v6Z%22%2F%3E%3C%2Fsvg%3E"); }
+.card > .event[open] + .event { border-top: 2px solid #93a7b4; }
+.card .content > p { margin: 0; padding: 10px 12px; }
+.card .content > p:nth-of-type(even) { background: var(--row-gray); }
+:is(#adjustments, #fixes) .content { padding: 0 0 12px; }
+:is(#adjustments, #fixes) .content > p { padding: 12px 16px; }
 
 .close-panel {
   display: block;
