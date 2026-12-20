@@ -93,3 +93,22 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #d48731; outline-off
 .close-panel:focus-visible { outline: 3px solid #b47720; }
 
 .accordion-panel { display: flow-root; overflow: hidden; }
+
+.numbered-row {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: start;
+  column-gap: .7rem;
+}
+.number-badge {
+  display: grid;
+  place-items: center;
+  min-height: 1.75rem;
+  border-radius: .45rem;
+  background: #e8eef3;
+  color: #415e71;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}

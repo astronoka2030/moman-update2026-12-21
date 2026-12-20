@@ -9,7 +9,17 @@ function element(tag, text, className) {
 }
 
 function paragraphs(parent, lines) {
-  for (const line of lines) parent.append(element('p', line));
+  for (const line of lines) {
+    const numbered = !originalView && /^(\d+)\.\s+(.+)$/.exec(line);
+    if (!numbered) {
+      parent.append(element('p', line));
+      continue;
+    }
+    const row = element('p', '', 'numbered-row');
+    row.append(element('span', numbered[1], 'number-badge'));
+    row.append(element('span', numbered[2]));
+    parent.append(row);
+  }
 }
 
 function accordion(parent, title, className) {
