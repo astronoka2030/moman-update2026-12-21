@@ -122,7 +122,13 @@ for (const event of notice.events) {
 if (!originalView) {
   const shortUpdates = notice.events.filter(event => !event.topics.length && !event.intro.length);
   const extra = accordion(additions, 'その他の追加内容（九〜十七）', 'event');
-  paragraphs(extra, shortUpdates.map(event => event.title));
+  const extraLines = shortUpdates.map(event => {
+    const m = /^([一二三四五六七八九十]+)、\s*(.+)$/.exec(event.title);
+    if (!m) return event.title;
+    const clean = m[2].replace(/^\d+\.\s*/, '');
+    return m[1] + '. ' + clean;
+  });
+  paragraphs(extra, extraLines);
 }
 for (const [id, title, label] of [
   ['adjustments', '調整内容', '調整項目を読む'],
