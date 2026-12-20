@@ -10,7 +10,7 @@ function element(tag, text, className) {
 
 function paragraphs(parent, lines) {
   for (const line of lines) {
-    const numbered = !originalView && /^(\d+)\.\s+(.+)$/.exec(line);
+    const numbered = !originalView && /^(\d+|[一二三四五六七八九十]+)\.\s+(.+)$/.exec(line);
     if (!numbered) {
       parent.append(element('p', line));
       continue;

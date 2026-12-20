@@ -106,14 +106,16 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #d48731; outline-off
 
 .numbered-row {
   display: grid;
-  grid-template-columns: 1.75rem minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
   column-gap: .7rem;
 }
 .number-badge {
   display: grid;
   place-items: center;
+  min-width: 1.75rem;
   min-height: 1.75rem;
+  padding-inline: .3rem;
   border-radius: .45rem;
   background: #e8eef3;
   color: #415e71;
