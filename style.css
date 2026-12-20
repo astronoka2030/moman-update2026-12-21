@@ -144,3 +144,23 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #d48731; outline-off
   font-weight: 700;
   line-height: 1;
 }
+
+/* Option 4: ポップ＆カジュアル（微発光・アウトライン風） */
+header h1 {
+  font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: .04em;
+  color: #ffffff;
+  -webkit-text-stroke: 1.2px rgba(20, 44, 68, .65);
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 14px rgba(135, 206, 250, .55),
+    0 0 26px rgba(105, 190, 245, .28),
+    0 3px 6px rgba(0, 0, 0, .55);
+}
+header h1 small {
+  font-family: system-ui, -apple-system, "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
