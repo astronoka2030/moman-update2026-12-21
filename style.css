@@ -58,8 +58,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #d48731; outline-off
 :root { --row-gray: #f2f2f0; }
 .brand-logo { display: block; width: 130px; max-width: 48%; height: auto; }
 .card > .event > summary { background: white; color: #29485f; }
-.card > .event:nth-of-type(even) > summary,
-.topic:nth-of-type(even) > summary { background: var(--row-gray); }
 .card > .event + .event { border-top: 1px solid #ced5d8; }
 .card > .event[open] { border-inline-start: 4px solid #4d7793; }
 .card > .event[open] > summary {
@@ -123,4 +121,24 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #d48731; outline-off
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+
+.event-title {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: .65rem;
+}
+.event-badge {
+  display: grid;
+  place-items: center;
+  min-width: 1.85rem;
+  min-height: 1.85rem;
+  padding-inline: .35rem;
+  border-radius: .45rem;
+  background: #29485f;
+  color: white;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1;
 }

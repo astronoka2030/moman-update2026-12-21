@@ -24,7 +24,16 @@ function paragraphs(parent, lines) {
 
 function accordion(parent, title, className) {
   const details = element('details', '', className);
-  const heading = element('summary', title);
+  const heading = element('summary', '');
+  const eventNum = className === 'event' && /^([一二三四五六七八九十]+)、\s*(.+)$/.exec(title);
+  if (eventNum) {
+    const titleWrap = element('span', '', 'event-title');
+    titleWrap.append(element('span', eventNum[1], 'event-badge'));
+    titleWrap.append(element('span', eventNum[2]));
+    heading.append(titleWrap);
+  } else {
+    heading.textContent = title;
+  }
   details.append(heading);
   const content = element('div', '', 'content');
   const panel = element('div', '', 'accordion-panel');
